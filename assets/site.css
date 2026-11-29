@@ -11,6 +11,9 @@
   --red:#FF453A;                         /* only for REC */
   --coral:#FF7A6E;                       /* ✕ marks and warnings */
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --g-speak:linear-gradient(90deg,#2ED3BA 0%,#56BCD8 55%,#9FE8FF 100%);   /* brand accent */
+  --g-modify:linear-gradient(90deg,#E0A94A 0%,#34E57A 55%,#9FE8FF 100%);  /* only where editing is the subject */
+  --g-silver:linear-gradient(180deg,#FFFFFF 8%,#E8EAEE 50%,#AEB3BD 100%); /* only large serif headings */
   --radius:22px; --max:1120px;
 }
 *{box-sizing:border-box}
@@ -40,9 +43,10 @@ section.tight{padding:64px 0}
 
 /* gradient words (fallback: solid colour; Windows High Contrast: system text colour) */
 .grad{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.g-speak{background-image:linear-gradient(90deg,#2ED3BA 0%,#56BCD8 55%,#9FE8FF 100%)}
-.g-modify{background-image:linear-gradient(90deg,#E0A94A 0%,#34E57A 55%,#9FE8FF 100%)}
-.g-silver{background-image:linear-gradient(180deg,#FFFFFF 8%,#E8EAEE 50%,#AEB3BD 100%)}
+.g-speak{background-image:var(--g-speak)}
+.g-modify{background-image:var(--g-modify)}
+.g-silver{background-image:var(--g-silver)}
+.keyline{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.grad{color:var(--cyan-hi);-webkit-text-fill-color:currentColor}.g-silver{color:var(--ink)}}
 @media (forced-colors:active){.grad{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
 
@@ -275,3 +279,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justif
 footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
 footer nav a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 footer .warn{color:var(--coral)}
+
+/* ---- blends across the site (2026-11-29: option B, plus C's topic chips and Download button) ----
+   Teal-to-cyan is the brand accent; amber-to-green only where editing is the subject; silver only on
+   large serif headings. Body text never gets gradient text. Apple's App Store badge is never changed. */
+.eyebrow{display:inline-block;background-image:var(--g-speak);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+main p a,main li a,footer .wrap>div a{text-decoration:none;background-image:var(--g-speak);background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;padding-bottom:2px}
+main p a:hover,main li a:hover,footer .wrap>div a:hover{text-decoration:none;background-size:100% 2px}
+.doc:not(:has(.steps)) p a{background:none;padding-bottom:0;text-decoration:underline;text-decoration-color:rgba(159,232,255,.5);text-underline-offset:3px}
+.btn,.nav .cta{background:var(--g-speak);color:#071016!important}
+.pricing{background:linear-gradient(180deg,#24303A,var(--panel) 45%) padding-box,var(--g-speak) border-box}
+main section:not(.hero) h1,.faq-topic h2{background-image:var(--g-silver);background-size:100% 1.04em;background-repeat:repeat-y;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#editing-with-ovr-and-ins h2{width:fit-content;background-image:var(--g-modify);background-size:100% 1.04em}
+.steps li::before{box-sizing:border-box;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g-speak) border-box;color:#9FE8FF}
+.card .ico{background:linear-gradient(135deg,rgba(46,211,186,.24),rgba(159,232,255,.06))}
+details:not(.menu) summary::after{color:#56BCD8}
+.toc a{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,rgba(46,211,186,.55),rgba(159,232,255,.18)) border-box}
+.toc a:hover,.toc a:focus-visible{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g-speak) border-box;color:var(--ink)}
+footer{border-top:0;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(46,211,186,.55) 25%,rgba(159,232,255,.55) 75%,transparent)}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+ .eyebrow{background:none;color:#56BCD8;-webkit-text-fill-color:currentColor}
+ main section:not(.hero) h1,.faq-topic h2{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}}
+@media (forced-colors:active){
+ .eyebrow,main section:not(.hero) h1,.faq-topic h2{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+ main p a,main li a,footer .wrap>div a{background:none;text-decoration:underline}
+ .btn,.nav .cta{background:none;border:1px solid}
+ .steps li::before{background:none;border-color:CanvasText}
+ .toc a,.toc a:hover,.toc a:focus-visible{background:none;border-color:CanvasText}
+ footer::before{display:none} footer{border-top:1px solid CanvasText}
+}
