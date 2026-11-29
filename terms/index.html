@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Use — SpokenAudio</title>
 <meta name="description" content="The terms for using SpokenAudio.">
-<meta name="theme-color" content="#1C1E26">
+<meta name="theme-color" content="#141519">
 <link rel="icon" href="/spokenaudio-icon.png">
 <link rel="apple-touch-icon" href="/spokenaudio-icon.png">
 <meta property="og:title" content="Terms of Use — SpokenAudio">
 <meta property="og:description" content="The terms for using SpokenAudio.">
 <meta property="og:image" content="https://spokenaudio.com/spokenaudio-icon.png">
 <meta name="apple-itunes-app" content="app-id=6761037168">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="/"><img src="/spokenaudio-icon.png" alt="">SpokenAudio</a>
 <nav>
 <a href="/#features" class="hide-s">Features</a><a href="/#security" class="hide-s">Security</a><a href="/#compare" class="hide-s">Compare</a><a href="/#pricing" class="hide-s">Pricing</a><a href="/faq/" class="">FAQ</a><a href="/support/" class="">Support</a><a class="cta" href="https://apps.apple.com/app/id6761037168">Download</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="/#features" class="">Features</a><a href="/#security" class="">Security</a><a href="/#compare" class="">Compare</a><a href="/#pricing" class="">Pricing</a><a href="/faq/" class="">FAQ</a><a href="/support/" class="">Support</a></div></details>
 </nav>
 </div></header>
-<main>
+<main id="main">
 
 <section><div class="wrap doc">
 <div class="eyebrow">Legal</div>
@@ -35,5 +38,11 @@
 <div>© 2026 Create Simple Code LLC · SpokenAudio™ · <a href="mailto:support@spokenaudio.com">support@spokenaudio.com</a> · <a href="/legal/">Legal notice</a><br><span class="warn">Never email patient, client or other sensitive information to support.</span><br><small>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc. Other names are trademarks of their owners.</small></div>
 <nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a></nav>
 </div></footer>
+<script>
+(function(){var m=document.querySelector('.menu');if(!m)return;
+m.querySelectorAll('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){m.open=false;});});
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();
+</script>
 </body>
 </html>
