@@ -18,7 +18,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-<a class="brand" href="/"><img src="/spokenaudio-icon.png" alt="">SpokenAudio</a>
+<a class="brand" href="/"><img src="/spokenaudio-icon.png" alt=""><span class="wm" data-text="SpokenAudio">SpokenAudio</span></a>
 <nav>
 <a href="/#features" class="hide-s">Features</a><a href="/#security" class="hide-s">Security</a><a href="/#compare" class="hide-s">Compare</a><a href="/#pricing" class="hide-s">Pricing</a><a href="/faq/" class="">FAQ</a><a href="/support/" class="">Support</a><a class="cta" href="https://apps.apple.com/app/id6761037168">Download</a>
 <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="/#features" class="">Features</a><a href="/#security" class="">Security</a><a href="/#compare" class="">Compare</a><a href="/#pricing" class="">Pricing</a><a href="/faq/" class="">FAQ</a><a href="/support/" class="">Support</a></div></details>
@@ -35,7 +35,7 @@
 
 </main>
 <footer><div class="wrap">
-<div>© 2026 Create Simple Code LLC · SpokenAudio™ · <a href="mailto:support@spokenaudio.com">support@spokenaudio.com</a> · <a href="/legal/">Legal notice</a><br><span class="warn">Never email patient, client or other sensitive information to support.</span><br><small>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc. Other names are trademarks of their owners.</small></div>
+<div>© 2026 Create Simple Code LLC · SpokenAudio™ · <a href="mailto:support@spokenaudio.com">support@spokenaudio.com</a> · <a href="/legal/">Legal notice</a><br><span class="warn">Never email patient, client or other sensitive information to support.</span><br><small>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other names are trademarks of their owners.</small></div>
 <nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a></nav>
 </div></footer>
 <script>
@@ -43,6 +43,13 @@
 m.querySelectorAll('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){m.open=false;});});
 document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();
+(function(){var w=document.querySelector('.brand .wm');   // wordmark pass: once per visit, again on hover or focus
+if(!w||!window.matchMedia||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+var until=0;
+function run(now){w.classList.remove('wm-pass');void w.offsetWidth;w.classList.toggle('wm-now',now);w.classList.add('wm-pass');until=Date.now()+(now?1500:2100);}
+try{if(!sessionStorage.getItem('wm-pass')){sessionStorage.setItem('wm-pass','1');run(false);}}catch(e){}
+function again(){if(Date.now()>=until)run(true);}
+var b=w.closest('.brand');b.addEventListener('mouseenter',again);b.addEventListener('focus',again);})();
 </script>
 </body>
 </html>
